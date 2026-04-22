@@ -12,14 +12,34 @@ The review system uses an **orchestrator + specialist fan-out** model:
 
 ```
 pr-reviewer-orchestrator
-├── pr-review-design        → Is this the right solution?
-├── pr-review-solid         → Are SOLID principles respected?
-├── pr-review-security      → Any OWASP Top 10 vulnerabilities?
-├── pr-review-consistency   → Does this fit the existing codebase?
-└── pr-review-testing       → Are the changes adequately tested?
+├── pr-review-design
+├── pr-review-solid
+├── pr-review-security
+├── pr-review-consistency
+└── pr-review-testing
 ```
 
 Each specialist is activated conditionally based on what changed — not all lenses run on every PR.
+
+## Agents
+
+### `pr-reviewer` (orchestrator)
+Principal-level engineering lead. Does not review code itself — gathers PR context, selects relevant lenses, dispatches specialists in parallel, collects their JSON reports, validates findings against the diff, resolves conflicts, and posts the final review via `gh-pr-review`.
+
+### `pr-review-design`
+Senior software architect. Evaluates whether the chosen approach is appropriate, proportionate, and well-suited to the problem: problem-solution fit, proportionality, alternative approaches, architectural fit, future implications, and abstraction level.
+
+### `pr-review-solid`
+Senior software engineer focused on code structure. Evaluates SOLID principles (SRP, OCP, LSP, ISP, DIP) plus function size and complexity, duplication, naming clarity, and coupling/cohesion.
+
+### `pr-review-security`
+Senior application security engineer. Reviews against OWASP Top 10: broken access control, cryptographic failures, injection, insecure design, security misconfiguration, vulnerable components, authentication failures, data integrity failures, logging gaps, and SSRF. Also checks for secrets in code and information disclosure.
+
+### `pr-review-consistency`
+Consistency guardian. Ensures new code follows the established patterns of the codebase: naming conventions, file organization, architectural patterns, error handling, API design, import patterns, configuration, and observability.
+
+### `pr-review-testing`
+Senior QA engineer. Verifies that changed or added functionality is properly tested: coverage of new and changed functionality, edge cases, test quality, isolation, mock appropriateness, naming, and regression risk.
 
 ## Structured Output
 
