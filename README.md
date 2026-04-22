@@ -92,17 +92,16 @@ ln -sf "$(pwd)/skills/gh-pr-review" ~/.config/opencode/skills/gh-pr-review
 
 ## Usage
 
-From within a git repo, open OpenCode and run with the orchestrator prompt:
+From within a git repo, open OpenCode and use the `/review` command:
 
 ```
-/pr-reviewer-orchestrator
-Review the current branch against main. PR #42.
+/review 42
 ```
 
 Or non-interactively:
 
 ```bash
-opencode run --prompt pr-reviewer-orchestrator "Review the current branch against main. PR #42."
+opencode run --agent pr-reviewer "Review the current branch against main. PR #42."
 ```
 
 ## Comparison to Single-Agent Approaches
