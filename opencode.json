@@ -1,0 +1,116 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "agent": {
+    "pr-reviewer": {
+      "description": "Orchestrates a multi-lens PR review by dispatching specialist subagents and synthesizing their reports",
+      "mode": "primary",
+      "model": "anthropic/claude-opus-4-6",
+      "prompt": "{file:./prompts/pr-reviewer-orchestrator.md}",
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "task": "allow",
+        "webfetch": "deny",
+        "todowrite": "allow",
+        "todoread": "allow"
+      }
+    },
+
+    "pr-review-design": {
+      "description": "Reviews PR changes through the lens of design and approach",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "prompt": "{file:./prompts/pr-review-design.md}",
+      "hidden": true,
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "task": "deny",
+        "webfetch": "deny"
+      }
+    },
+
+    "pr-review-solid": {
+      "description": "Reviews PR changes through the lens of SOLID principles and code structure",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "prompt": "{file:./prompts/pr-review-solid.md}",
+      "hidden": true,
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "task": "deny",
+        "webfetch": "deny"
+      }
+    },
+
+    "pr-review-security": {
+      "description": "Reviews PR changes through the lens of security vulnerabilities and OWASP Top 10",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "prompt": "{file:./prompts/pr-review-security.md}",
+      "hidden": true,
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "task": "deny",
+        "webfetch": "deny"
+      }
+    },
+
+    "pr-review-consistency": {
+      "description": "Reviews PR changes through the lens of codebase consistency",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "prompt": "{file:./prompts/pr-review-consistency.md}",
+      "hidden": true,
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "task": "deny",
+        "webfetch": "deny"
+      }
+    },
+
+    "pr-review-testing": {
+      "description": "Reviews PR changes through the lens of test coverage and quality",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "prompt": "{file:./prompts/pr-review-testing.md}",
+      "hidden": true,
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "task": "deny",
+        "webfetch": "deny"
+      }
+    }
+  },
+
+  "command": {
+    "review": {
+      "description": "Review PRs or changes in the current branch",
+      "template": "Review changes for the pr $ARGUMENTS. Fall back to the pull request of the current branch. If there is no existing pull request, review changes in the current branch against main (or master).",
+      "agent": "pr-reviewer"
+    }
+  }
+}
